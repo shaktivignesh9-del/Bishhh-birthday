@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #000000;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    min-height: 100svh;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #000000;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #f5d07a;
+    outline-offset: 2px;
+  }
+}
+
+/* ── Boot / Terminal Grid ─────────────────────────────────────────────────── */
+.terminal-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.terminal-vignette {
+  background: radial-gradient(circle at 50% 45%, transparent 20%, rgba(0, 0, 0, 0.85) 85%);
+}
+
+/* ── Subtle Glitch Effect (Season 02) ─────────────────────────────────────── */
+@keyframes glitchShift {
+  0%, 92%, 100% {
+    transform: translate3d(0, 0, 0);
+    text-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
+  }
+  93% {
+    transform: translate3d(-2px, 0, 0);
+    text-shadow: 2px 0 rgba(167, 139, 250, 0.7), -2px 0 rgba(34, 211, 238, 0.8);
+  }
+  94% {
+    transform: translate3d(2px, -1px, 0);
+    text-shadow: -2px 0 rgba(34, 211, 238, 0.8), 2px 0 rgba(244, 114, 182, 0.55);
+  }
+  95% {
+    transform: translate3d(0, 0, 0);
+    text-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
+  }
+}
+
+.glitch-subtle {
+  animation: glitchShift 7s infinite;
+}
+
+/* ── Season 01 Warm Desktop Gradient ──────────────────────────────────────── */
+.s1-wallpaper {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 209, 102, 0.65) 0%, transparent 45%),
+    radial-gradient(circle at 85% 18%, rgba(201, 184, 255, 0.78) 0%, transparent 48%),
+    radial-gradient(circle at 50% 85%, rgba(255, 142, 114, 0.55) 0%, transparent 52%),
+    linear-gradient(135deg, #fff4e6 0%, #ffd6bc 40%, #f5c6e0 72%, #d8ccff 100%);
+}
+
+/* ── Season 02 Cyberpunk Grid ─────────────────────────────────────────────── */
+.s2-wallpaper {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(34, 211, 238, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 80% 75%, rgba(167, 139, 250, 0.18) 0%, transparent 46%),
+    linear-gradient(160deg, #050914 0%, #0a1229 45%, #160e2e 100%);
+}
+
+.s2-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+  background-size: 38px 38px;
+}
+
+/* ── Season 03 Monochrome Gold Atmosphere ─────────────────────────────────── */
+.s3-wallpaper {
+  background:
+    radial-gradient(circle at 50% 10%, rgba(212, 175, 55, 0.09) 0%, transparent 46%),
+    radial-gradient(circle at 50% 95%, rgba(245, 242, 235, 0.05) 0%, transparent 50%),
+    linear-gradient(180deg, #070707 0%, #0e0e0e 50%, #060606 100%);
+}
+
+/* ── Subtle Glass Helpers ─────────────────────────────────────────────────── */
+.s1-glass {
+  background: rgba(255, 250, 244, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.s2-glass {
+  background: rgba(9, 16, 38, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(34, 211, 238, 0.22);
+}
+
+.s3-glass {
+  background: rgba(16, 16, 16, 0.76);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.24);
+}
+
+/* ── Scrollbar Styling ────────────────────────────────────────────────────── */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.custom-scroll-warm::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll-warm::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll-warm::-webkit-scrollbar-thumb {
+  background: rgba(92, 52, 74, 0.28);
+  border-radius: 999px;
+}
+
+/* ── Custom Cursor active on fine pointers ────────────────────────────────── */
+@media (pointer: fine) and (hover: hover) {
+  body.custom-cursor-enabled,
+  body.custom-cursor-enabled * {
+    cursor: none !important;
+  }
+}
+
+/* ── Reduced Motion ───────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .glitch-subtle,
+  .animate-float-slow,
+  .animate-float-slower,
+  .animate-scanline,
+  .animate-pulse-soft {
+    animation: none !important;
+  }
+}
