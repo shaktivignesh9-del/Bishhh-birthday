@@ -168,7 +168,16 @@ const Season2Page: React.FC = () => {
     const y = padY + (1 - d.stability / 100) * plotH;
     return { x, y, ...d };
   });
-  const polyline = points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const linePath = points
+    .map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.x.toFixed(1)},${p.y.toFixed(1)}`)
+    .join(' ');
+  const lineLength = Math.ceil(
+    points.reduce((sum, p, idx) => {
+      if (idx === 0) return 0;
+      const prev = points[idx - 1];
+      return sum + Math.hypot(p.x - prev.x, p.y - prev.y);
+    }, 0),
+  );
   const areaPath = `M ${points[0]?.x ?? padX},${graphHeight - padY} L ${points
     .map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`)
     .join(' L ')} L ${points[points.length - 1]?.x ?? graphWidth - padX},${graphHeight - padY} Z`;
@@ -419,14 +428,16 @@ const Season2Page: React.FC = () => {
                         );
                       })}
                       <path d={areaPath} fill="url(#s2Area)" />
-                      <motion.polyline
-                        points={polyline}
+                      <motion.path
+                        d={linePath}
                         fill="none"
                         stroke="#22d3ee"
                         strokeWidth="2.4"
                         strokeLinejoin="round"
-                        initial={performance.reducedMotion ? undefined : { pathLength: 0 }}
-                        animate={{ pathLength: 1 }}
+                        strokeLinecap="round"
+                        strokeDasharray={lineLength}
+                        initial={performance.reducedMotion ? { strokeDashoffset: 0 } : { strokeDashoffset: lineLength }}
+                        animate={{ strokeDashoffset: 0 }}
                         transition={{ duration: 1.4, ease: 'easeOut' }}
                       />
                       {points.map((p) => (
